@@ -149,7 +149,7 @@ was executed unless its result was provided.
 
         history.append(
             types.Content(
-                role="tool",
+                role="user",
                 parts=tool_response_parts
             )
         )

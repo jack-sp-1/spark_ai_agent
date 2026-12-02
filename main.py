@@ -1,22 +1,29 @@
 
-from tool_agent import run_agent
+from agent import run_agent
+
 
 
 question = """
-My Spark job processes 500 GB of data
-and takes 90 minutes.
+Investigate the Kafka payments topic.
 
-Please investigate the performance issue.
+Check:
+1. Consumer lag.
+2. Partition traffic distribution.
+3. Broker health.
+4. Replication and ISR.
+5. Producer performance.
+6. Consumer processing performance.
+7. Topic configuration.
 
-Check job-level metrics first.
-If necessary, inspect task-level metrics.
-
-Identify possible root causes and
-recommend optimizations.
+Correlate the metrics and identify possible bottlenecks.
+Distinguish confirmed observations from hypotheses.
+Recommend corrective actions and explain their trade-offs.
 """
 
-answer = run_agent(question)
+
+response = run_agent(question)
 
 print("\nFINAL AGENT RESPONSE")
 print("=" * 60)
-print(answer)
+
+print(response)
