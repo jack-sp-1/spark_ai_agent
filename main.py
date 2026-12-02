@@ -6,18 +6,18 @@ from agent import run_agent
 question = """
 Investigate the Kafka payments topic.
 
-Check:
-1. Consumer lag.
-2. Partition traffic distribution.
-3. Broker health.
-4. Replication and ISR.
-5. Producer performance.
-6. Consumer processing performance.
-7. Topic configuration.
+Retrieve:
+1. Consumer lag metrics.
+2. Partition metrics.
+3. Replication metrics.
+4. Topic metrics.
 
-Correlate the metrics and identify possible bottlenecks.
-Distinguish confirmed observations from hypotheses.
-Recommend corrective actions and explain their trade-offs.
+After retrieving these metrics, call validate_kafka_metrics
+and pass all four metric datasets to it.
+
+Use the validation results in your final diagnosis.
+
+Clearly distinguish confirmed findings from hypotheses.
 """
 
 
