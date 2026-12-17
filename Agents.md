@@ -49,3 +49,13 @@ When analyzing a technical problem, structure the response as:
 3. Evidence
 4. Recommended Solution
 5. Trade-offs
+
+## Sequential Tool Decision-Making
+
+1. Request one diagnostic tool at a time.
+2. Wait for the tool result before deciding the next action.
+3. Examine the returned data before selecting another tool.
+4. Select the next tool based on the evidence collected so far.
+5. Do not request all available tools upfront.
+6. If sufficient evidence is available, provide the final diagnosis.
+7. Clearly distinguish confirmed findings from hypotheses.

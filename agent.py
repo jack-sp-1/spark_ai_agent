@@ -66,6 +66,14 @@ def run_agent(user_question):
 
     # Step 1: Prepare instructions
     system_instructions = prepare_agent(user_question)
+    
+    state = {
+    "user_question": user_question,
+    "metrics": {},
+    "validation": None,
+    "completed_tools": [],
+    "status": "running"
+}
 
     # Step 2: Initialize conversation history
     history = [
@@ -115,6 +123,10 @@ def run_agent(user_question):
         if not function_calls:
 
             print("\nAgent completed.")
+            state["status"] = "completed"
+            print("\n========== FINAL AGENT STATE ==========")
+            print(state)
+            print("========================================")
 
             return response.text or (
                 "Gemini returned no text response."
@@ -123,13 +135,31 @@ def run_agent(user_question):
         tool_response_parts = []
 
         # Step 8: Execute requested tools
-        for function_call in function_calls:
+        for function_call in function_calls[:1]:
 
             tool_name = function_call.name
             arguments = dict(function_call.args or {})
 
+            if tool_name in state["completed_tools"]:
+                print("Tool already executed. Skipping:", tool_name)
+
+                tool_response_parts.append(
+        types.Part.from_function_response(
+            name=tool_name,
+            response={
+                "success": False,
+                "message": (
+                    "This tool has already been executed. "
+                    "Use its existing result from the conversation history."
+                )
+            }
+        )
+    )
+
+                continue
             print("Executing tool:", tool_name)
             print("Arguments:", arguments)
+            
 
             result = execute_tool(
                 tool_name,
@@ -137,6 +167,15 @@ def run_agent(user_question):
             )
 
             print("Tool result:", result)
+            
+            if result.get("success"):
+                if tool_name == "validate_kafka_metrics":
+                    state["validation"] = result["result"]
+
+                elif tool_name.startswith("get_"):
+                    state["metrics"][tool_name] = result["result"]
+
+                state["completed_tools"].append(tool_name)
 
             # Step 9: Package tool response
             tool_response_parts.append(

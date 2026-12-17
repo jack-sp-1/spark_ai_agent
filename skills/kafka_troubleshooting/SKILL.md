@@ -135,6 +135,19 @@ Important:
 - Compare related metrics before concluding a root cause.
 - If a required tool is unavailable, explain what additional data is needed.
 
+### Tool Argument Requirements
+
+When calling validate_kafka_metrics:
+
+1. Always provide lag_data.
+2. Always provide partition_data.
+3. Always provide replication_data.
+4. Always provide topic_data.
+5. Retrieve each argument from the corresponding previous tool response.
+6. Never omit a required argument.
+7. If any required dataset is unavailable, retrieve it before calling the validator.
+
+
 ## Root Cause Analysis
 
 For every investigation:
